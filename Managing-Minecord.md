@@ -93,7 +93,7 @@ The command is `&eval <js>`.
 - `jda` - The current instance of the JDA library belonging to the current shard.
 - `sm` - The ShardManager, used to get information that may be spread out across multiple shards.
 - `config` - Everything defined in `config.json`.
-- `db` - The database connection.
+- `dbCache` - The cache for all the users, channels, and guilds in the database. Requesting something that isn't in the cache will load it from the database.
 - `event` - The MessageReceivedEvent that triggered the eval command.
 - `user` - The user executing the eval.
 - `channel` - The channel the eval was triggered in.
@@ -109,10 +109,16 @@ channel.sendMessage(msg).queue();
 
 Note that any method that returns a `RestAction` does nothing on its own. You must follow it up with a `.queue()`, `.complete()`, or `.submit()` to send the request.
 
+### Storage
+
+The `storage` variable is a Java `Map<String, Object>` that functions with Javascript types. Anything placed in storage will be kept until the bot is reloaded.
+
+Use `storage.put("key", value)` to put a value in storage, and `storage.get("key")` to retrieve it.
+
 ### Getting Help
 
 Eval uses the Rhino engine to execute Javascript code. See [the docs](https://docs.oracle.com/javase/8/docs/technotes/guides/scripting/prog_guide/javascript.html) for information on accessing Java from scripts.
 
-Executing `help(obj)` will ilst all public fields and methods of that object. All modifiers except `static` are not shown for brevity.
+Executing `help(obj)` will ilst all public fields and methods of that object. All modifiers except `static` are not shown for brevity. Help for Javascript objects (in the form `{key: value}`) returns a `ScriptObjectMirror`, which is only accessible from Java. In that case, use `JSON.stringify(obj)` instead.
 
 Check out the [JDA docs](https://github.com/DV8FromTheWorld/JDA) for more help.
