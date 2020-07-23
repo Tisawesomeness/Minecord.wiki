@@ -88,7 +88,7 @@ The command is `&eval <js>`.
 
 ### Variables
 
-- `txt` - Contains all the info needed to execute a command.
+- `ctx` - Contains all the info needed to execute a command.
 - `bot` - The entry point for Minecord.
 - `jda` - The current instance of the JDA library belonging to the current shard.
 - `sm` - The ShardManager, used to get information that may be spread out across multiple shards.
