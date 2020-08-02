@@ -104,7 +104,7 @@ The command is `&eval <js>`.
 ### Echo Example
 
 ```js
-var msg = Java.type("java.lang.String").join(" ", txt.args);
+var msg = Java.type("java.lang.String").join(" ", ctx.args);
 channel.sendMessage(msg).queue();
 ```
 
