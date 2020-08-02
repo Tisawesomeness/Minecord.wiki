@@ -92,7 +92,8 @@ The command is `&eval <js>`.
 - `bot` - The entry point for Minecord.
 - `jda` - The current instance of the JDA library belonging to the current shard.
 - `sm` - The ShardManager, used to get information that may be spread out across multiple shards.
-- `config` - Everything defined in `config.json`.
+- `config` - Everything defined in `config.yml`.
+- `lang` - All language-specific information.
 - `dbCache` - The cache for all the users, channels, and guilds in the database. Requesting something that isn't in the cache will load it from the database.
 - `event` - The MessageReceivedEvent that triggered the eval command.
 - `user` - The user executing the eval.
