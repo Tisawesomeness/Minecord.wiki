@@ -49,11 +49,40 @@ Now your command should be fully functional!
 
 ## Customizing the Command
 
-todo...
+You can change how your command works by making it implement one of these marker interfaces:
+
+- `IElevatedCommand` - Makes the command admin-only.
+- `IHiddenCommand` - Hides the command from `&help`
+- `IShortcutCommand` - Marks the command as a shortcut for another (advanced).
+
+The module the command belongs to can be changed by overriding `getModule()`, or by extending an abstract module class (such as `AbstractUtilityCommand`)
+
+```java
+@Override
+public Module getModule() {
+    return Module.PLAYER;
+}
+```
 
 ## Setting Cooldowns
 
-todo...
+To add cooldowns to a command, you must call `ctx.triggerCooldown()`. You should ideally call this right before any expensive computation, but after syntax error messages and redirects to help, so users only have to wait through the cooldown if they actually make the command do work.
+
+```
+public Result run(String[] args, CommandContext ctx) {
+    if (args.length == 0) {
+        return ctx.showHelp(); // Cooldown not triggered yet, showing help won't make users wait
+    }
+    ctx.triggerCooldown(); // Cooldown timer started, everything below here is on cooldown
+    String receivingPlayer = args[0];
+    if ("me".equalsIgnoreCase(receivingPlayer)) {
+        return ctx.warn("You can't give a diamond to yourself!");
+    }
+    return ctx.reply("You gave a diamond to " + receivingPlayer);
+}
+```
+
+Cooldowns and cooldown pools are defined in the config, so make sure to edit `config.yml` and enable cooldowns for your command.
 
 ## Customizing Help
 
