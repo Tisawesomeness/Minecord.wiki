@@ -68,7 +68,7 @@ public Module getModule() {
 
 To add cooldowns to a command, you must call `ctx.triggerCooldown()`. You should ideally call this right before any expensive computation, but after syntax error messages and redirects to help, so users only have to wait through the cooldown if they actually make the command do work.
 
-```
+```java
 public Result run(String[] args, CommandContext ctx) {
     if (args.length == 0) {
         return ctx.showHelp(); // Cooldown not triggered yet, showing help won't make users wait
