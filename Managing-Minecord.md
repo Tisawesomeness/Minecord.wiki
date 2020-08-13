@@ -69,6 +69,8 @@ Use the same command again to unban that user/guild. You can check if someone is
 - `JDA` - Lists all shards and their ping times. Gateway ping is how long it takes to connect to the Discord API, and rest ping is how long it takes to send and receive back a request.
 - `threads` - Dumps all the current threads, sorted by status.
 - `region` - Counts how many guilds are in each region.
+- `pools` - Lists all cooldown pools and their estimated cache sizes.
+- `cooldownCache [pool]` - Gets stats for a cooldown pool cache, or for all of them combined.
 - `guildCache/channelCache/userCache` - Gets stats for one of the three database caches. Useful for debugging either slow response times or high memory usage.
 
 `&debug all` will print out all debug results.
