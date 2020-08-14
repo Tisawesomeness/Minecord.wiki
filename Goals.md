@@ -11,11 +11,17 @@ There's no point in making a command if nobody knows how to use it! Commands sho
 ### Be Powerful
 "Be Easy to Use" means that people who bought Minecraft yesterday can use the bot. Similarly, "Be Powerful" means that even highly technical SciCraft players can find Minecord useful.
 
+### Be Customizable
+Server owners should be able to tailor the bot to their own needs as much as possible.
+
 ### Be Lightweight
-On the user side, the bot should be fast and responsive. On the hosting side, the bot should use little memory and processing power.
+On the user side, the bot should be fast and responsive. On the hosting side, the bot should use little memory, processing power, disk space, and network resources.
 
 ### Be Reliable
-The public bot should be up 24/7. All commands (except when ratelimited, banned, or disabled) should be processed and give a response. Users should never see exceptions or encounter bugs, even if the cause is out of Minecord's control. Achieving this will require thorough testing.
+The public bot should be up 24/7. All commands (except when ratelimited, banned, or disabled) should be processed and give a response. Users should never see exceptions or encounter bugs, even if the cause is out of Minecord's control. The bot should be able to withstand heavy spam. Achieving this will require thorough testing.
+
+### Be Secure
+Every command should check if the user has the correct permissions and prevent revealing unseen channels. Admin commands must be elevated only, and likewise no unauthorized user should ever be elevated. The bot and its host should not be vulnerable to any common or uncommon security vulnerabilities.
 
 ### Be Self-Hoster Friendly
 Self-hosters should be able to run the bot with only a Java installation and a valid token. Configuration should be easy and straightforward.
@@ -33,7 +39,7 @@ There are hundreds (yes, hundreds, just ask the [JDA discord](https://discord.gg
 Minecord does not require a Minecraft server to run. You simply invite it to your Discord server and execute commands.
 
 ### Permission-heavy
-One of Minecord's goals is to be lightweight. Part of this is to request permissions and use gateways only when necessary. For this reason, welcome messages, changing channel topics, and voice features will not be added.
+One of Minecord's goals is to be lightweight, and other is to be secure. Part of this is to request permissions and use gateways only when necessary. For this reason, welcome messages, changing channel topics, and voice features will not be added.
 
 ### A general-purpose bot
 Minecord's purpose is to provide Minecraft-related commands. Non-Minecraft commands may be added if they *could* be used for a Minecraft-related purpose, or they are useful enough to staff for bot management purposes. It is best if moderation commands are left to the moderation bots, and music commands are left to the music bots.
