@@ -54,7 +54,7 @@ Use the same command again to unban that user/guild. You can check if someone is
 
 ## Stats
 
-- `&usage` - Lists how often commands are used.
+- `&usage [command|module]` - Lists how often commands are used.
 
 ## Debugging
 
