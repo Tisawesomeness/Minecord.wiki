@@ -7,7 +7,7 @@ In order to use any of the below commands, you must be **elevated**. Elevation i
 - Elevate only if necessary.
 - Only elevate people you know and trust well.
 - Require all elevated users to have 2FA enabled.
-- If an authorized user gets elevation, shut down the bot until they are demoted.
+- If an authorized user gets elevation, shut down the bot until they are demoted and the cause is fixed.
 
 By default, all owners defined in the config will be elevated. Add yourself as an owner to be the first elevated user, and from there you can promote others. **Removing an owner from the config does not automatically demote them.**
 
