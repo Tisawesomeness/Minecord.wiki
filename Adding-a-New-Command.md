@@ -2,7 +2,7 @@
 
 ## A Basic Command
 
-To create a command, you need to create a class that `extends Command` and implement both required methods. Here's what it looks like:
+To create a command, you need to create a class that `extends Command` and implement both required methods. Here's what a simple command might look like:
 
 ```java
 public class DiamondCommand extends Command {
@@ -29,7 +29,7 @@ public class DiamondCommand extends Command {
 - `String[] args` is an array of arguments separated by spaces. For example, `&diamond zero one two` will set `args` to `[zero, one, two]`. If the user types `&diamond` by itself, *the array will be empty.* Remember to check if the array is long enough!
 - `CommandContext ctx` contains all the fields and methods you need to run the command. `ctx.reply(...)` is used here, which sends a message to the user and returns success.
 
-The run method must return a `Result`, which is either `SUCCESS` (the command worked), `WARNING` (the user messed up), or `ERROR` (something else messed up). You can return these Results directly, or use `ctx.reply(...)`, `ctx.warn(...)`,  or `ctx.err(...)` to send a message *and* return the correct Result at the same time.
+The run method must return a `Result`, which is usually `SUCCESS` (the command worked), `INVALID_ARGS` (the user didn't use the command correctly), `WARNING` (the user messed up), or `ERROR` (something else messed up). You can return these Results directly, or use `ctx.reply(...)`, `ctx.invalidArgs(...)`, `ctx.warn(...)`,  or `ctx.err(...)` to send a message *and* return the correct Result at the same time.
 
 Now that the command has been created, **make sure to add it to the list of commands in `CommandRegistry`.**
 
@@ -52,6 +52,7 @@ Now your command should be fully functional!
 You can change how your command works by making it implement one of these marker interfaces:
 
 - `IElevatedCommand` - Makes the command admin-only.
+- `IGuildOnlyCommand` - Restricts the command to be guild-only, using it in DMs will warn the user.
 - `IHiddenCommand` - Hides the command from `&help`
 - `IShortcutCommand` - Marks the command as a shortcut for another (advanced).
 
