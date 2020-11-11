@@ -49,7 +49,7 @@ Now your command should be fully functional!
 
 ## Customizing the Command
 
-You can change how your command works by making it implement one of these marker interfaces:
+You can change how your command works by implementing one of these marker interfaces:
 
 - `IElevatedCommand` - Makes the command admin-only.
 - `IGuildOnlyCommand` - Restricts the command to be guild-only, using it in DMs will warn the user.
@@ -94,5 +94,9 @@ todo...
 todo...
 
 ## Internationalization
+
+todo...
+
+## Testing
 
 todo...
