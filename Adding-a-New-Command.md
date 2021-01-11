@@ -1,4 +1,4 @@
-# Title
+# Adding a New Command
 
 ## A Basic Command
 
@@ -9,15 +9,17 @@ public class DiamondCommand extends Command {
     public String getId() {
         return "diamond";
     }
-    public Result run(String[] args, CommandContext ctx) {
+    public void run(String[] args, CommandContext ctx) {
         if (args.length == 0) {
-            return ctx.showHelp();
+            ctx.showHelp();
+            return;
         }
         String receivingPlayer = args[0];
         if ("me".equalsIgnoreCase(receivingPlayer)) {
-            return ctx.warn("You can't give a diamond to yourself!");
+            ctx.warn("You can't give a diamond to yourself!");
+        } else {
+            ctx.reply("You gave a diamond to " + receivingPlayer);
         }
-        return ctx.reply("You gave a diamond to " + receivingPlayer);
     }
 }
 ```
@@ -27,9 +29,9 @@ public class DiamondCommand extends Command {
 `run(String[] args, CommandContext ctx)` is called whenever the command is executed.
 
 - `String[] args` is an array of arguments separated by spaces. For example, `&diamond zero one two` will set `args` to `[zero, one, two]`. If the user types `&diamond` by itself, *the array will be empty.* Remember to check if the array is long enough!
-- `CommandContext ctx` contains all the fields and methods you need to run the command. `ctx.reply(...)` is used here, which sends a message to the user and returns success.
+- `CommandContext ctx` contains all the fields and methods you need to run the command. `ctx.reply(...)` is used here, which simply sends a reply.
 
-The run method must return a `Result`, which is usually `SUCCESS` (the command worked), `INVALID_ARGS` (the user didn't use the command correctly), `WARNING` (the user messed up), or `ERROR` (something else messed up). You can return these Results directly, or use `ctx.reply(...)`, `ctx.invalidArgs(...)`, `ctx.warn(...)`,  or `ctx.err(...)` to send a message *and* return the correct Result at the same time.
+Other reply methods, such as `ctx.warn(...)` or `ctx.err(...)` are used to send messages formatted like a warning/error. In most cases, the appropriate emote will be added to the message (such as :warning:)
 
 Now that the command has been created, **make sure to add it to the list of commands in `CommandRegistry`.**
 
@@ -70,16 +72,18 @@ public Module getModule() {
 To add cooldowns to a command, you must call `ctx.triggerCooldown()`. You should ideally call this right before any expensive computation, but after syntax error messages and redirects to help, so users only have to wait through the cooldown if they actually make the command do work.
 
 ```java
-public Result run(String[] args, CommandContext ctx) {
+public void run(String[] args, CommandContext ctx) {
     if (args.length == 0) {
-        return ctx.showHelp(); // Cooldown not triggered yet, showing help won't make users wait
+        ctx.showHelp(); // Cooldown not triggered yet, showing help won't make users wait
+        return;
     }
     ctx.triggerCooldown(); // Cooldown timer started, everything below here is on cooldown
     String receivingPlayer = args[0];
     if ("me".equalsIgnoreCase(receivingPlayer)) {
-        return ctx.warn("You can't give a diamond to yourself!");
+        ctx.warn("You can't give a diamond to yourself!");
+    } else {
+        ctx.reply("You gave a diamond to " + receivingPlayer);
     }
-    return ctx.reply("You gave a diamond to " + receivingPlayer);
 }
 ```
 
@@ -93,10 +97,16 @@ todo...
 
 todo...
 
-## Internationalization
-
-todo...
-
 ## Testing
 
 todo...
+
+## A Few Other Notes
+
+### Callback Exceptions
+
+Handling callbacks with `completableFuture.whenComplete(...)` will NOT automatically log and reply when the callback (not the future itself) throws an exception, so you must either:
+
+- build a callback with `ctx.newCallbackBuilder(completableFuture)` which will automatically handle uncaught exceptions (preferred)
+- build a callback with `FutureCallback.builder(completableFuture)` and set `ctx.handleException(ex)` as the uncaught handler
+- wrap the callback in a `try/catch` and pass the uncaught exception to `ctx.handleException(ex)`
