@@ -6,10 +6,10 @@
 Minecord's mission is to provide commands and services that are useful to people playing Minecraft.
 
 ### Be Easy to Use
-There's no point in making a command if nobody knows how to use it! Commands should have intuitive syntax, use plain syntax, give clear error messages, and do what you expect. Minecord should work out-of-the-box. A user should be able to start by executing a command with no arguments, and find out exactly how to make the command do what they want.
+There's no point in making a command if nobody knows how to use it! Commands should have intuitive syntax, use plain language, give clear error messages, and do what you expect. Minecord should work out-of-the-box. A user should be able to start by executing a command with no arguments, and find out exactly how to make the command do what they want.
 
 ### Be Powerful
-"Be Easy to Use" means that people who bought Minecraft yesterday can use the bot. Similarly, "Be Powerful" means that advanced and technical Minecraft players/developers can find Minecord useful.
+"Be Easy to Use" means that people who bought Minecraft yesterday can use the bot. Similarly, "Be Powerful" means that advanced and technical Minecraft players or developers can find Minecord useful.
 
 ### Be Customizable
 Server owners and users should be able to tailor the bot to their own needs as much as possible in an intuitive way.
@@ -41,8 +41,11 @@ There are hundreds (yes, hundreds, just ask the [JDA discord](https://discord.gg
 ### A plugin or mod
 Minecord does not require a Minecraft server to run. You simply invite it to your Discord server and execute commands.
 
+### A NameMC Clone
+The Mojang API does not provide information such as skin history and global recent name changes. To provide this information, the bot must build a database of every requested player over a long time. Websites such as [NameMC](https://namemc.com/) and [MCSkinHistory](https://mcskinhistory.com/) already have a database built over many years, so it is best to simply link to these websites instead of building another NameMC from scratch. However, if NameMC ever releases a stable API, we will gladly add plenty of new username features.
+
 ### Permission-heavy
-One of Minecord's goals is to be lightweight, and another is to be secure. Part of this is to request permissions and use gateways only when necessary. For this reason, welcome messages, changing channel topics, and voice features will not be added.
+One of Minecord's goals is to be lightweight, and another is to be secure. Part of this is to request permissions and use gateways only when necessary. For this reason, welcome messages (requires expensive member caching), changing channel topics (uses lots of requests, frowned upon by Discord), and voice features (multiple reasons) will not be added.
 
 ### Annoying
 Minecord must not annoy users, non-users, or server owners. The bot must never `@everyone` or `@here` except when specifically requested by a user with permission. Vote locking must only be used when necessary for spam prevention purposes.
