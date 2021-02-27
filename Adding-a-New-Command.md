@@ -55,9 +55,10 @@ You can change how your command works by implementing one of these marker interf
 
 - `IElevatedCommand` - Makes the command admin-only.
 - `IGuildOnlyCommand` - Restricts the command to be guild-only, using it in DMs will warn the user.
-- `IHiddenCommand` - Hides the command from `&help`
+- `IHiddenCommand` - Hides the command from `&help`.
+- `IMultiNameCommand` - The command will run when its display name in ANY language is typed out, not just the current language.
 - `IShortcutCommand` - Marks the command as a shortcut for another (advanced).
-
+ will be executed when 
 The module the command belongs to can be changed by overriding `getModule()`, or by extending an abstract module class (such as `AbstractUtilityCommand`)
 
 ```java
@@ -110,3 +111,5 @@ Handling callbacks with `completableFuture.whenComplete(...)` will NOT automatic
 - build a callback with `ctx.newCallbackBuilder(completableFuture)` which will automatically handle uncaught exceptions (preferred)
 - build a callback with `FutureCallback.builder(completableFuture)` and set `ctx.handleException(ex)` as the uncaught handler
 - wrap the callback in a `try/catch` and pass the uncaught exception to `ctx.handleException(ex)`
+
+This is important so the user receives feedback if something goes wrong, rather than the bot never replying.
