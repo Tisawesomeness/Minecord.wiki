@@ -12,7 +12,7 @@ If you just want to use the bot, invite it to your server with the [Official Bot
 
 Otherwise, if you want to self-host, integrate the bot with your server, or contribute new features, you can follow these steps:
 
-1. Install Java **JRE 11** or up.
+1. Install Java JRE 8 or up (the latest stable version is recommended).
 2. Download the latest release (not available yet).
 3. Run the bot with `java -jar minecord.jar`. This will create a folder called "minecord" that contains the config files.
 4. [Create a Discord bot](https://discord.com/developers/applications) and place the token in `config.yml`
