@@ -24,7 +24,7 @@ public class DiamondCommand extends Command {
 }
 ```
 
-`getId()` is what the user will type in after the prefix to trigger your command. Since the ID is "diamond", `&diamond` will trigger the command.
+`getId()` is what the user will type in after the prefix to trigger your command. Since the ID is "diamond", `&diamond` will trigger the command. Command IDs must only contain ASCII lowercase letters and numbers, and must start with a letter.
 
 `run(String[] args, CommandContext ctx)` is called whenever the command is executed.
 
@@ -49,7 +49,7 @@ Command[] commands = {
 
 Now your command should be fully functional!
 
-## Customizing the Command
+## Customizing Command Behavior
 
 You can change how your command works by implementing one of these marker interfaces:
 
@@ -90,9 +90,54 @@ public void run(String[] args, CommandContext ctx) {
 
 Cooldowns and cooldown pools are defined in the config, so make sure to edit `config.yml` and enable cooldowns for your command.
 
-## Customizing Help
+## Customizing Aliases and Help
 
-todo...
+The command's display name and help is defined for each language in the translation files, located in `src/mian/resources/lang/` directory. The bot looks for keys in the format `command.<module>.<command_id>.<property_name>`. See below for an example.
+
+```properties
+command.player.profile.name=profile
+command.player.profile.description=Get info on a Minecraft account
+command.player.profile.usage=<player>
+command.player.profile.aliases=p,player
+command.player.profile.help=\
+  `{0}profile <player>` - Get info on a Minecraft account.\n\
+  Includes username, UUIDs, name history, skin, capes, avatar, and more.\n\
+  - `<player>` can be a username or UUID.\n\
+  Use `{0}help usernameInput` and `{0}help uuidInput` for more help.
+command.player.profile.examples=\
+  - `{0}profile Tis_awesomeness`\n\
+  - `{0}profile jeb_`\n\
+  - `{0}profile f6489b797a9f49e2980e265a05dbc3af`\n\
+  - `{0}profile 069a79f4-44e9-4726-a5be-fca90e38aaf5`
+```
+
+- `name` - The display name of the command, usually the same as the command's ID for English. Names should contain only lowercase letters and numbers, and must not start with a number.
+- `description` - The description of the command that shows in `&help <module>`.
+- `usage` - The text that describes how people should use the command. **This does not affect how the command is processed, you must validate the input yourself.**
+  - `<>` = required argument
+  - `[]` = optional argument
+  - `argument?` = true/false argument
+  - Everything else is literal
+- `aliases` - A comma-separated list of command aliases. Aliases follow the same rules as command names.
+- `help` - This is what shows up when a user requests help for the command. `{0}` is the prefix and `{1}` is the bot's @mention. Markdown is allowed. Talk about what the command does, what each argument is, the allowed formats for each argument, and how to get more help if applicable.
+- `examples` - A list of examples of how to use the command. Try to cover every "feature" of the command and add headers if there are a lot of examples.
+
+A command will run if the user requests the command by:
+
+- Its ID
+- Its display name in the current language (in all languages if the command implements `IMultiNameCommand`)
+- Any of its aliases in the current language
+
+If `gradle check` passes, there are no name conflicts between commands.
+
+If the help menu needs extra information, such as a config value, override the `getHelpArgs(...)` method to add more data.
+
+```java
+@Override
+public Object[] getHelpArgs(String prefix, String tag) {
+    return new Object[]{prefix, tag, "this is assigned to {2}", "this is assigned to {3}"};
+}
+```
 
 ## Adding a Module
 
