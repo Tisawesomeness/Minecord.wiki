@@ -59,12 +59,12 @@ You can change how your command works by implementing one of these marker interf
 - `IMultiNameCommand` - The command will run when its display name in ANY language is typed out, not just the current language.
 - `IShortcutCommand` - Marks the command as a shortcut for another (advanced).
  will be executed when 
-The module the command belongs to can be changed by overriding `getModule()`, or by extending an abstract module class (such as `AbstractUtilityCommand`)
+The category the command belongs to can be changed by overriding `getCategory()`, or by extending an abstract category class (such as `AbstractUtilityCommand`)
 
 ```java
 @Override
-public Module getModule() {
-    return Module.PLAYER;
+public Category getCategory() {
+    return Category.PLAYER;
 }
 ```
 
@@ -92,7 +92,7 @@ Cooldowns and cooldown pools are defined in the config, so make sure to edit `co
 
 ## Customizing Aliases and Help
 
-The command's display name and help is defined for each language in the translation files, located in `src/mian/resources/lang/` directory. The bot looks for keys in the format `command.<module>.<command_id>.<property_name>`. See below for an example.
+The command's display name and help is defined for each language in the translation files, located in `src/mian/resources/lang/` directory. The bot looks for keys in the format `command.<category>.<command_id>.<property_name>`. See below for an example.
 
 ```properties
 command.player.profile.name=profile
@@ -112,14 +112,14 @@ command.player.profile.examples=\
 ```
 
 - `name` - The display name of the command, usually the same as the command's ID for English. Names should contain only lowercase letters and numbers, and must not start with a number.
-- `description` - The description of the command that shows in `&help <module>`.
+- `description` - The description of the command that shows in `&help <category>`.
 - `usage` - The text that describes how people should use the command. **This does not affect how the command is processed, you must validate the input yourself.**
   - `<>` = required argument
   - `[]` = optional argument
   - `argument?` = true/false argument
   - Everything else is literal
 - `aliases` - A comma-separated list of command aliases. Aliases follow the same rules as command names.
-- `help` - This is what shows up when a user requests help for the command. `{0}` is the prefix and `{1}` is the bot's @mention. Markdown is allowed. Talk about what the command does, what each argument is, the allowed formats for each argument, and how to get more help if applicable.
+- `help` - This is what shows up when a user requests help for the command. `{0}` is the prefix and `{1}` is the bot's @mention. Markdown is allowed. Talk about what the command does, what each argument is, the allowed formats for each argument, and how to get more help if applicable. This will use the description if omitted.
 - `examples` - A list of examples of how to use the command. Try to cover every "feature" of the command and add headers if there are a lot of examples.
 
 A command will run if the user requests the command by:
@@ -139,7 +139,7 @@ public Object[] getHelpArgs(String prefix, String tag) {
 }
 ```
 
-## Adding a Module
+## Adding a Category
 
 todo...
 
