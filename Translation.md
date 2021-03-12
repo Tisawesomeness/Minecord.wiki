@@ -6,6 +6,18 @@ The Crowdin is at https://crowdin.com/project/testificate.
 
 Join the [support server](https://minecord.github.io/support) for up-to-date guides, see what is ready for translation, and request new languages.
 
+## Sort by Original Order
+
+Translation strings are grouped together logically, so it makes sense to sort strings on Crowdin in the same order as the original source file.
+
+First, click the filter button to the right of search,
+
+![Image showing the filter button just to the right of the search bar](https://cdn.discordapp.com/attachments/286956836383621121/820051868830400542/unknown.png)
+
+Then sort by original sort order.
+
+![Image showing the drop-downs to the right of "Sort by" set to "Original sort order" and "Ascending"](https://media.discordapp.net/attachments/286956836383621121/820051953491902464/unknown.png)
+
 ## General Guidelines
 
 If the source text has arguments in curly brackets (such as `{0}` or `{2,number,integer}`), check below and the context on Crowdin for details.
