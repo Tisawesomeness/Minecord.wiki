@@ -100,18 +100,18 @@ command.player.profile.description=Get info on a Minecraft account
 command.player.profile.usage=<player>
 command.player.profile.aliases=p,player
 command.player.profile.help=\
-  `{0}profile <player>` - Get info on a Minecraft account.\n\
+  `{0}profile <player>` - Shows information for a Minecraft account.\n\
   Includes username, UUIDs, name history, skin, capes, avatar, and more.\n\
   - `<player>` can be a username or UUID.\n\
   Use `{0}help usernameInput` and `{0}help uuidInput` for more help.
 command.player.profile.examples=\
   - `{0}profile Tis_awesomeness`\n\
-  - `{0}profile jeb_`\n\
+  - `{0}profile LadyAgnes`\n\
   - `{0}profile f6489b797a9f49e2980e265a05dbc3af`\n\
   - `{0}profile 069a79f4-44e9-4726-a5be-fca90e38aaf5`
 ```
 
-- `name` - The display name of the command, usually the same as the command's ID for English. Names should contain only lowercase letters and numbers, and must not start with a number.
+- `name` - The display name of the command, usually the same as the command's ID for English. Names should contain only ASCII lowercase letters and numbers, and must not start with a number.
 - `description` - The description of the command that shows in `&help <category>`.
 - `usage` - The text that describes how people should use the command. **This does not affect how the command is processed, you must validate the input yourself.**
   - `<>` = required argument
