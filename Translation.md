@@ -6,7 +6,9 @@ The Crowdin is at https://crowdin.com/project/testificate.
 
 Join the [support server](https://minecord.github.io/support) for up-to-date guides, see what is ready for translation, and request new languages.
 
-## Sort by Original Order
+## Working on Crowdin
+
+### Sort by Original Order
 
 Translation strings are grouped together logically, so it makes sense to sort strings on Crowdin in the same order as the original source file.
 
@@ -17,6 +19,12 @@ First, click the filter button to the right of search,
 Then sort by original sort order.
 
 ![Image showing the drop-downs to the right of "Sort by" set to "Original sort order" and "Ascending"](https://media.discordapp.net/attachments/286956836383621121/820051953491902464/unknown.png)
+
+### Localization Keys
+
+The first line of the context on Crowdin is the localization key. This key uniquely identifies the string. In the example in the image below, `command.meta.disabled` is the key.
+
+![Image showing the localization key "command.meta.disabled" and the line "{0} = the command (such as &status)" directly below the "CONTEXT" drop-down](https://media.discordapp.net/attachments/286956836383621121/820397978447511562/unknown.png)
 
 ## General Guidelines
 
