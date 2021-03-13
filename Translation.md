@@ -49,10 +49,10 @@ command.player.profile.examples=\
   - `{0}profile 069a79f4-44e9-4726-a5be-fca90e38aaf5`
 ```
 
-- `name` - The display name of the command. Names should contain only ASCII lowercase letters and numbers, and must not start with a number. **Command names must be short.**
+- `name` - The display name of the command. Names should contain only ASCII lowercase letters and numbers, and must not start with a number. **Command names must be short.** Ask a question like, "What would someone who speaks my language type in to look up a player's profile?" Try to make command names memorable and guessable.
 - `description` - The description of the command that shows in `&help <category>`. Try to keep the description brief and simple.
 - `usage` - The text that describes how people should use the command. Keep the brackets the same and only swap out the words inside the brackets. **The argument names should be consistent**.
-- `aliases` - A comma-separated list of command aliases. Aliases follow the same rules as command names.
+- `aliases` - A comma-separated list of command aliases. Feel free to add as many as you wish. Aliases follow the same rules as command names. The command's ID (the English name) will be automatically included if the ID is different from the display name.
 - `help` - This is what shows up when a user requests help for the command. `{0}` is the prefix and `{1}` is the bot's @mention. Markdown is allowed. The first lines should usually be a list of command usages and a short description for each (see the example above), but otherwise you can change the formatting, ordering, and length however you wish. Make sure that you keep all of the information from the source text in your translation.
 - `examples` - A list of examples of how to use the command. Be careful to only translate the parts of the command that actually depend on the current language. For example, in `&body Tis_awesomeness overlay`, the display name of `&body` and the translation for `overlay` may change, but `Tis_awesomeness` is a username and does not change.
 - `adminHelp`/`adminExamples` - Only seen by bot admins and does not need to be translated.
@@ -60,7 +60,7 @@ command.player.profile.examples=\
 
 A command will run if the user requests the command by:
 
-- Its ID
+- Its ID (usually the same as the English name)
 - Its display name in the current language (in all languages if the command implements `IMultiNameCommand`)
 - Any of its aliases in the current language
 
