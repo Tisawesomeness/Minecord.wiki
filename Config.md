@@ -1,6 +1,6 @@
 # Config
 
-The [default config](https://github.com/Tisawesomeness/Minecord/blob/master/config.json) is available for reference.
+The [default config](../blob/master/config.json) is available for reference.
 
 | Config | Description |
 | - | - |
