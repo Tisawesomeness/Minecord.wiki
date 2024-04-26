@@ -1,6 +1,6 @@
 # Installation
 
-1. Download and unzip the [latest release](https://github.com/Tisawesomeness/Minecord/releases/latest).
+1. Download and unzip the [latest release](../releases/latest).
 2. Put `minecord.jar` and all bundled `.json` files in the same folder.
 3. [Create a Discord bot](https://discord.com/developers/applications). You will need to create a bot user.
 4. Put the Discord bot token in `config.json`.
