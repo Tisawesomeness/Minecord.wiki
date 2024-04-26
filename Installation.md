@@ -4,7 +4,7 @@
 2. Put `minecord.jar` and all bundled `.json` files in the same folder.
 3. [Create a Discord bot](https://discord.com/developers/applications). You will need to create a bot user.
 4. Put the Discord bot token in `config.json`.
-5. Customize `config.json` as much as you like. See [the wiki page](https://github.com/Tisawesomeness/Minecord/wiki/Config) for details.
+5. Customize `config.json` as much as you like. See [the wiki page](Config) for details.
 6. Run the bot with `java -jar minecord.jar`.
 7. Deploy slash commands to all servers by typing `@Minecord deploy`, replacing `@Minecord` with a ping to the bot.
 
