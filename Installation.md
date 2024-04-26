@@ -11,3 +11,7 @@
 ## Command-Line Arguments
 - `-c <path/to/config.json>` - Defines a custom path to the config.json. Defaults to the current directory.
 - `-t <token>` - Overrides the token provided in the config.
+
+## Admin Commands
+
+See [here](https://github.com/Tisawesomeness/Minecord/wiki/Admin-Commands) for a list of admin commands.
