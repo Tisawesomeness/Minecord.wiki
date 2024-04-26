@@ -14,4 +14,4 @@
 
 ## Admin Commands
 
-See [here](https://github.com/Tisawesomeness/Minecord/wiki/Admin-Commands) for a list of admin commands.
+See [here](Admin-Commands) for a list of admin commands.
