@@ -1,3 +1,3 @@
 # Minecord
 
-This wiki is under construction for an upcoming version of Minecord.
+Welcome to the Minecord wiki! Start by learning [how to install the bot](https://github.com/Tisawesomeness/Minecord/wiki/Installation).
