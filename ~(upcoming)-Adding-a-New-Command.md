@@ -59,6 +59,7 @@ You can change how your command works by implementing one of these marker interf
 - `IMultiNameCommand` - The command will run when its display name in ANY language is typed out, not just the current language.
 - `IShortcutCommand` - Marks the command as a shortcut for another (advanced).
  will be executed when 
+
 The category the command belongs to can be changed by overriding `getCategory()`, or by extending an abstract category class (such as `AbstractUtilityCommand`)
 
 ```java
