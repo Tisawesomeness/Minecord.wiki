@@ -6,7 +6,7 @@ The [default config](../blob/master/config.json) is available for reference.
 | - | - |
 | `clientToken` | Your unique bot token. **Do not upload it to GitHub, or people will be able to steal your bot!** |
 | `shardCount` | The amount of shards to use, or -1 for Discord recommended. If you don't know what sharding means, keep it at 1. |
-| `owner` | The user ID of the bot owner. The bot will work when owner is 0, but it is *highly encouraged* to set this value. |
+| `owner` | The user ID of the bot owner. The bot owner has full permissions and can promote/demote others. Set to 0 for no owner. |
 | `testServers` | A list of server IDs that will have guild slash commands updated on startup for testing. |
 
 ## `settings`
