@@ -1,4 +1,4 @@
-# Installation
+# Self-Hosting
 
 1. Download and unzip the [latest release](../releases/latest).
 2. Put `minecord.jar` and all bundled `.json` files in the same folder.
