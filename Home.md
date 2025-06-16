@@ -1,6 +1,6 @@
 # Minecord
 
-Welcome to the Minecord wiki! Start by learning [how to install the bot](Installation).
+Welcome to the Minecord wiki! This wiki is for self-hosters. Most people only need to [invite the bot](https://minecord.github.io/invite) to a Discord server.
 
 ## Support
 
