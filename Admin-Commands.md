@@ -28,6 +28,6 @@ Admin commands do not use slash commands. Instead, ping the bot with `@Minecord`
 - `@Minecord ban [user|guild] <id>` - Bans/unbans a user/guild from the bot. Omit user/guild to check for a ban.
 - `@Minecord reload` - Reloads the bot. In dev mode, this hot reloads all code. Otherwise, this reloads the config, item/recipe files, and restarts the database.
 - `@Minecord shutdown` - Shuts down the bot.
-- `@Minecord deploy` - Deploys slash commands globally.
+- `@Minecord deploy` - Re-deploys slash commands globally.
 - `@Minecord eval` - Evaluates javascript code with variables `jda`, `config`, `event`, `channel`, and `user`. Variables `member` and `guild` are available in guilds. Requires setting `evil: true` in the config since eval is a security risk.
 - `@Minecord test` - Test command. This may change depending on what features are being developed.
