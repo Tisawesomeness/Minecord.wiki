@@ -7,7 +7,7 @@ The [default config](../blob/master/config.json) is available for reference.
 | `clientToken` | Your unique bot token. **Do not upload it to GitHub, or people will be able to steal your bot!** |
 | `shardCount` | The amount of shards to use, or -1 for Discord recommended. If you don't know what sharding means, keep it at 1. |
 | `owner` | The user ID of the bot owner. The bot owner has full permissions and can promote/demote others. Set to 0 for no owner. |
-| `testServers` | A list of server IDs that will have guild slash commands updated on startup for testing. |
+| `testServers` | A list of server IDs that will have guild slash commands (starting with `-test`) updated on startup for testing. |
 
 ## `settings`
 
@@ -35,6 +35,7 @@ The [default config](../blob/master/config.json) is available for reference.
 | `elevatedSkipCooldown` | Whether elevated users skip command cooldowns. |
 | `serverTimeout` | The time in milliseconds a `/server` ping waits for a response. |
 | `serverReadTimeout` | The time in milliseconds a `/server` ping waits for additional responses after the server has already replied. |
+| `warnOnLocalPing` | Whether to warn the user when they try to ping a local IP or hostname. |
 | `useElectroidAPI` | Whether to use the [Electroid API](https://github.com/Electroid/mojang-api) to speed up player lookups. May cause slowdowns if the API is consistently down. |
 | `useGappleAPI` | Whether to use the [Gapple API](https://github.com/88/gapple-docs) to look up account types. May cause slowdowns if the API is consistently down. |
 | `recordCacheStats` | Whether to record cache performance statistics. This will cause a slight performance hit. |
