@@ -18,7 +18,6 @@ The [default config](../blob/master/config.json) is available for reference.
 | `logWebhook` | The webhook URL to send log messages to. Set to blank to disable. |
 | `statusWebhook` | The webhook URL to send status messages to. Set to blank to disable. |
 | `includeSpamStatuses` | Whether to include the "Disconnected" and "Resumed" statuses in the status webhook. These statuses happen very often. |
-| `supportedMCVersion` | The latest MC version that the bot supports. This only changes the version shown in `/help recipe` and other commands, and does not change behavior. Update this field if a new Minecraft version releases that does not change items or recipes. |
 | `author` | The name of the person hosting the bot. |
 | `authorTag` | The Discord tag of the person hosting the bot. |
 | `invite` | The invite link to use in `/invite`. |
