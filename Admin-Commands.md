@@ -14,7 +14,7 @@ Admin commands do not use slash commands. Instead, ping the bot with `@Minecord`
 - `@Minecord roleadmin <role id>` - Show role info for any role.
 - `@Minecord useradmin <user id> [mutual]` - Show info, ban status, and elevation for a user outside of the current guild. Include `mutual` to show mutual guilds.
 - `@Minecord settings <guild id> admin [<setting> <value>]` - Change the bot's settings for another guild.
-- `@Minecord permsadmin <channel id>` - Test the bot's permissions in any channel.
+- `@Minecord perms [<channel id>]` - Test the bot's permissions in any channel.
 
 ## Management
 
