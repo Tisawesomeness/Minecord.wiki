@@ -6,7 +6,6 @@
 4. Put the Discord bot token in `config.json`.
 5. Customize `config.json` as much as you like. See [the wiki page](Config) for details.
 6. Run the bot with `java -jar minecord.jar`.
-7. Deploy slash commands to all servers by typing `@Minecord deploy`, replacing `@Minecord` with a ping to the bot.
 
 ## Command-Line Arguments
 - `-c <path/to/config.json>` - Defines a custom path to the config.json. Defaults to the current directory.
