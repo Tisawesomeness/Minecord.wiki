@@ -1,6 +1,6 @@
 # Admin Commands
 
-Admin commands do not use slash commands. Instead, ping the bot with `@Minecord` (replace "Minecord" with the bot's username).
+Admin commands do not use slash commands. Instead, ping the bot with `@Minecord` (replace "Minecord" with the bot's username or nickname).
 
 ## Help
 
@@ -23,6 +23,7 @@ Admin commands do not use slash commands. Instead, ping the bot with `@Minecord`
 - `@Minecord name <guild id> <name>` - Changes the bot's nickname per-guild, enter nothing to reset.
 - `@Minecord usage` - Shows how often commands are used.
 - `@Minecord debug [<option>|all]` - Prints out debug info.
+- `@Minecord slash <command>|all` - Print slash command JSON
 - `@Minecord promote <user>` - Elevate a user.
 - `@Minecord demote <user>` - De-elevate a user.
 - `@Minecord ban [user|guild] <id>` - Bans/unbans a user/guild from the bot. Omit user/guild to check for a ban.
@@ -30,4 +31,5 @@ Admin commands do not use slash commands. Instead, ping the bot with `@Minecord`
 - `@Minecord shutdown` - Shuts down the bot.
 - `@Minecord deploy` - Re-deploys slash commands globally.
 - `@Minecord eval` - Evaluates javascript code with variables `jda`, `config`, `event`, `channel`, and `user`. Variables `member` and `guild` are available in guilds. Requires setting `evil: true` in the config since eval is a security risk.
+- `@Minecord log <message>` - Log a message.
 - `@Minecord test` - Test command. This may change depending on what features are being developed.
