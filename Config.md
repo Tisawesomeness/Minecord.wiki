@@ -40,8 +40,8 @@ The [default config](../blob/master/config.json) is available for reference.
 | `recordCacheStats` | Whether to record cache performance statistics. This will cause a slight performance hit. |
 | `itemImageHost` | The website hosting item images. |
 | `recipeImageHost` | The website hosting recipe images. |
-| `crafatarHost` | The URL for the [Crafatar API](https://crafatar.com/). |
-| `reuploadCrafatarImages` | Whether to download and re-upload Crafatar images as attachments as a workaround for Discord refusing to embed Crafatar images. |
+| `minotarHost` | The URL for the [Minotar API](https://minotar.net/). |
+| `reuploadMinotarImages` | Whether to download and re-upload Minotar images as attachments as a workaround for Discord refusing to embed images. |
 
 ## `database`
 
